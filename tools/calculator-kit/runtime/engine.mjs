@@ -33,7 +33,7 @@ import {
 } from './primitives.mjs';
 import { validateDescriptor, BUDGET_LIMITS } from './validate.mjs';
 
-export const ENGINE_VERSION = '1.0.0';
+export const ENGINE_VERSION = '1.1.0';
 
 export function createBuiltinFormulaRegistry() {
   const map = new Map();
