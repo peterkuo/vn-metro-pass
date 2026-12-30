@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "draft",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "一般全裝置工具的共同起點",
+      "reason": "依實際用途確認輸入與支援範圍",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "main",
+      "name": "完成一次主要操作",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [360, 740],
+            "sample": [390, 844],
+            "max": [1024, 1366]
+          },
+          "dpr": [1],
+          "minimum": "可觸控並讀到結果",
+          "fallback": "保留可讀內容及可用操作",
+          "reason": "行動直向操作"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [740, 360],
+            "sample": [844, 390],
+            "max": [1366, 1024]
+          },
+          "dpr": [1],
+          "minimum": "可觸控並讀到結果",
+          "fallback": "保留可讀內容及可用操作",
+          "reason": "旋轉後仍可完成操作"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [640, 480],
+            "sample": [1280, 800],
+            "max": [1920, 1080]
+          },
+          "dpr": [1],
+          "minimum": "可用滑鼠或鍵盤操作",
+          "fallback": "保留可讀內容及可用操作",
+          "reason": "桌面與分割視窗"
+        }
+      ]
+    }
+  ]
+}

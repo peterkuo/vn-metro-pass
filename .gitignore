@@ -1,0 +1,22 @@
+# Local credentials and environment files
+PRODUCT-STORY.private.md
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.p12
+*.pfx
+
+# Dependencies, generated files and logs
+node_modules/
+dist/
+coverage/
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+docs/review.local/
