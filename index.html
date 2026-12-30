@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi" data-region="VN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="vn-metro-pass — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Tính Vé Tháng Metro TP.HCM (Tuyến số 1 Bến Thành – Suối Tiên) & Hà Nội (Tuyến 2A, 3.1) 2026: So sánh Vé tháng 30 ngày với Vé lượt không tiền mặt và tiền mặt chính xác từng đồng VND 100% cục bộ.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="vn-metro-pass">
-  <meta property="og:description" content="vn-metro-pass — a simple offline counter for phones, tablets and desktops.">
-  <title>vn-metro-pass</title>
+  <meta property="og:title" content="Tính Vé Metro TP.HCM & Hà Nội — Vé Tháng 30 Ngày vs Vé Lượt (VN)">
+  <meta property="og:description" content="Nên mua vé tháng 300k/150k (TP.HCM) hay 280k/140k (Hà Nội) hay mua vé lượt không tiền mặt? Công cụ so sánh chính xác theo biểu giá chính thức 2025–2026.">
+  <title>Tính Vé Metro TP.HCM & Hà Nội</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,59 +27,270 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">vn-metro-pass</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main data-region="VN">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="15.5" cy="14.5" r="1"/><path d="m8 18-2 3"/><path d="m16 18 2 3"/></svg>
+          <strong id="appTitle" data-text="appTitle">Tính Vé Metro TP.HCM & Hà Nội</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">VN · Metro 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Hoàn tác" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Làm lại" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hướng dẫn và cài đặt" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Biểu giá Metro TP.HCM Tuyến 1 (QĐ 5327/QĐ-UBND, thu phí từ 2025-01-21) và Hà Nội Tuyến 2A, 3.1 (QĐ 3316 & 3553/QĐ-UBND, từ 2025-08-01). Hãy kiểm tra hurc.com.vn và hanoimetro.net.vn nếu có điều chỉnh mới.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Cài đặt đã lưu có định dạng mới hơn hoặc lỗi. Đã khôi phục giá trị mặc định an toàn.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Xóa dữ liệu đã lưu</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Đã xảy ra lỗi không mong muốn. Hãy đặt lại dữ liệu hoặc tải lại trang.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Đặt lại</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span class="label" data-text="heroLabel">Phương án vé Metro rẻ nhất trong 30 ngày</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Vé tháng 30 ngày (Phổ thông) · tiết kiệm 240.000 ₫</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="bestCostOut" dir="ltr">Vé tháng 30 ngày (Phổ thông) · 300.000 ₫/30 ngày</output>
+          <span id="savingsInlineOut" class="sub-metric num" dir="ltr">Tiết kiệm 240.000 ₫/30 ngày so với Vé lượt không tiền mặt · 6.667 ₫/lượt (45 lượt/30 ngày)</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span id="barCashlessLabel" class="bar-label" data-text="barCashlessLabel">Không tiền mặt (45 lượt)</span>
+            <div class="bar-track"><span id="barCashlessFill" class="bar-fill bar-option" style="width:92.3%"></span></div>
+            <strong id="barCashlessVal" class="bar-val num" dir="ltr">540.000 ₫</strong>
+          </div>
+          <div class="bar-row">
+            <span id="barCashLabel" class="bar-label" data-text="barCashLabel">Tiền mặt (45 lượt)</span>
+            <div class="bar-track"><span id="barCashFill" class="bar-fill bar-option" style="width:100%"></span></div>
+            <strong id="barCashVal" class="bar-val num" dir="ltr">585.000 ₫</strong>
+          </div>
+          <div class="bar-row">
+            <span id="barMonthlyLabel" class="bar-label" data-text="barMonthlyLabel">Vé tháng (Phổ thông)</span>
+            <div class="bar-track"><span id="barMonthlyFill" class="bar-fill bar-option is-winner" style="width:51.3%"></span></div>
+            <strong id="barMonthlyVal" class="bar-val num accent-text" dir="ltr">300.000 ₫</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTripsLabel">Ước tính số lượt / 30 ngày</span>
+            <strong id="tripsOut" class="num" dir="ltr">45 lượt</strong>
+            <small id="tripsSub" class="cell-sub num" dir="ltr">5 ngày/tuần · +2 lượt thêm</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiPerTripLabel">Chi phí thực tế / lượt</span>
+            <strong id="costPerTripOut" class="num accent-text" dir="ltr">6.667 ₫</strong>
+            <small id="costPerTripSub" class="cell-sub num" dir="ltr">Ước tính 12 tháng: 3.600.000 ₫</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiBreakEvenLabel">Ngưỡng hòa vốn Vé tháng</span>
+            <strong id="breakEvenOut" class="num" dir="ltr">25 lượt (không tiền mặt)</strong>
+            <small id="breakEvenSub" class="cell-sub num" dir="ltr">So với tiền mặt: 24 lượt / 30 ngày</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiCashlessSavingsLabel">Lợi thế không tiền mặt / 30 ngày</span>
+            <strong id="cashlessSavingsOut" class="num accent-text" dir="ltr">45.000 ₫</strong>
+            <small id="cashlessSavingsSub" class="cell-sub num" dir="ltr">Chênh lệch vé lẻ: 1.000 ₫/lượt · Vé 1 ngày 40.000 ₫</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner"></p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field">
+          <span class="label" data-text="presetLabel">Kịch bản nhanh (4 hồ sơ)</span>
+          <div class="preset-grid-4" role="group">
+            <button id="presetHcmcOccasionalBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetHcmcOccasional">TP.HCM Ít đi · 2 ng/t</button>
+            <button id="presetHcmcFulltimeBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetHcmcFulltime">TP.HCM Đi làm · 5 ng/t</button>
+            <button id="presetHcmcStudentBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetHcmcStudent">TP.HCM Sinh viên · Ngắn</button>
+            <button id="presetHanoiDailyBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetHanoiDaily">Hà Nội 2A · 6 ng/t</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="lineLabel">Tuyến Metro (TP.HCM & Hà Nội)</span>
+          <div class="seg-row-3" role="group">
+            <button type="button" class="seg-btn" data-metro-line="hcmc_l1" aria-pressed="true" data-text="lineHcmcL1Btn">TP.HCM Tuyến 1</button>
+            <button type="button" class="seg-btn" data-metro-line="hn_l2a" aria-pressed="false" data-text="lineHnL2aBtn">Hà Nội 2A (Cát Linh)</button>
+            <button type="button" class="seg-btn" data-metro-line="hn_l3" aria-pressed="false" data-text="lineHnL3Btn">Hà Nội 3.1 (Nhổn)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="distanceLabel">Cự ly chặng đi tiêu biểu</span>
+          <div class="seg-row-3" role="group">
+            <button type="button" class="seg-btn" data-distance-band="short" aria-pressed="false" data-text="distShortBtn">Chặng ngắn</button>
+            <button type="button" class="seg-btn" data-distance-band="medium" aria-pressed="true" data-text="distMediumBtn">Trung bình</button>
+            <button type="button" class="seg-btn" data-distance-band="full" aria-pressed="false" data-text="distFullBtn">Toàn tuyến</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="tierLabel">Đối tượng hành khách</span>
+          <div class="seg-row-2" role="group">
+            <button type="button" class="seg-btn" data-rider-tier="standard" aria-pressed="true" data-text="tierStdBtn">Phổ thông (100%)</button>
+            <button type="button" class="seg-btn" data-rider-tier="student" aria-pressed="false" data-text="tierStuBtn">HS–SV / Ưu tiên (50%)</button>
+          </div>
+          <small id="tierHint" class="tier-hint">TP.HCM Metro số 1 · Trung bình: Không tiền mặt 12.000 ₫/lượt · Tiền mặt 13.000 ₫/lượt · Vé tháng 300.000 ₫ · Tham khảo: 1 ngày 40.000 ₫, 3 ngày 90.000 ₫.</small>
+        </div>
+
+        <div class="days-grid-3">
+          <div class="field">
+            <label for="weekdayDaysInput" class="label" data-text="weekdayDaysLabel">Ngày đi trong tuần (0–5)</label>
+            <div class="stepper">
+              <button id="weekdayDaysDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="weekdayDaysInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="5" value="5" dir="ltr">
+              <button id="weekdayDaysUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="weekendDaysInput" class="label" data-text="weekendDaysLabel">Ngày cuối tuần (0–2)</label>
+            <div class="stepper">
+              <button id="weekendDaysDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="weekendDaysInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="2" value="0" dir="ltr">
+              <button id="weekendDaysUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="extraTripsInput" class="label" data-text="extraTripsLabel">Lượt đi thêm / 30 ngày (0–40)</label>
+            <div class="stepper">
+              <button id="extraTripsDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="extraTripsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="40" value="2" dir="ltr">
+              <button id="extraTripsUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card actions-card">
+        <p class="statutory-bar" data-text="formulaRuleBar">Số nguyên VND chính xác (BigInt, 0 chữ số thập phân) · QĐ 5327 TP.HCM & QĐ 3316/3553 Hà Nội · 100% cục bộ</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Bộ quy tắc đang áp dụng:</span>
+          <code id="traceRuleVal">vn-metro-2025-2026 · 2026-12-30</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">Kèm số ngày đi lại & liên kết #-kịch bản khi chia sẻ</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Chia sẻ</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Sao chép</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">In</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Đặt lại</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Chọn và sao chép kết quả tính toán:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Đóng</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+      </section>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <h2 id="guide" data-text="help">Hướng dẫn & cài đặt</h2>
+      <button id="close" aria-label="Đóng">×</button>
     </form>
+
     <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+      <label for="language" data-text="language">Ngôn ngữ</label>
+      <select id="language" aria-label="Ngôn ngữ"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Chia sẻ liên kết ứng dụng</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Biểu giá chính thức Metro TP.HCM & Hà Nội (2025–2026)</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Phạm vi tính toán & các trường hợp ngoại lệ</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Miễn trừ trách nhiệm & quyền riêng tư</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <button id="update" type="button" data-text="checkUpdate" hidden>Kiểm tra và cài đặt cập nhật</button>
     <p data-text="browserUpdates"></p>
     <span id="updateStatus" role="status"></span>
     <a id="offline" href="./offline.html" download="vn-metro-pass.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      <span data-text="download">Tải bản HTML ngoại tuyến</span> <small dir="ltr">Ctrl+S · ⌘S</small>
     </a>
     <p data-text="downloadHelp"></p>
     <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <summary data-text="pastTitle">Lịch sử phiên bản</summary>
+      <div class="current-version"><span data-text="pastCurrent">Phiên bản hiện tại</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
       <p data-text="pastHint"></p>
       <p id="versionNotice" role="status" hidden></p>
       <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Xem tất cả phiên bản</button>
     </details>
     <h3>iPhone / iPad</h3>
     <p data-text="installApple"></p>
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=vn-metro-pass&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Xem thêm ứng dụng của TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=vn-metro-pass&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Báo lỗi / góp ý / đề xuất</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Hoàn tác</button>
+  </div>
 </body>
 </html>

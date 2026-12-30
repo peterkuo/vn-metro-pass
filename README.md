@@ -1,45 +1,27 @@
-# vn-metro-pass
+# Vietnam Metro Pass Calculator (`vn-metro-pass`)
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+> **v001 · Beta** · `(A)`-class region-specific calculator (`data-region="VN"`, `VN-SG`, `Asia/Ho_Chi_Minh`, `VND`, `[vi, en]` UI + 18-language `tools/directory-names.json`)
 
-## Page views
+Compares **30-Day Monthly Pass** vs **Cashless Single Tickets (EMV/QR/App)** vs **Cash Single Tickets** for **Ho Chi Minh City Metro Line 1 (Bến Thành – Suối Tiên)** and **Hanoi Metro Line 2A (Cát Linh – Hà Đông) & Line 3.1 (Nhổn – Cầu Giấy)** using exact integer VND (`BigInt`, `moneyDigits: 0`) arithmetic 100% locally in the browser.
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/vn-metro-pass/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+## Official 2025–2026 Tariff Sources
 
-## Updates and offline use
+- **HCMC Metro Line 1 (HURC1, `https://hurc.com.vn/`)** — Quyết định số **5327/QĐ-UBND** (21/11/2024), commercial fares effective **2025-01-21**:
+  - Single ticket (14 stations / 19.7 km): Cashless **6,000–19,000 VND** vs Cash **7,000–20,000 VND** (1,000 VND cashless discount).
+  - 1-Day Pass **40,000 VND**, 3-Day Pass **90,000 VND**.
+  - 30-Day Monthly Pass: Standard **300,000 VND**, Student (`Học sinh – Sinh viên`, −50%) **150,000 VND**.
+- **Hanoi Metro Lines 2A & 3.1 (Hanoi Metro, `https://hanoimetro.net.vn/`)** — Quyết định số **3316/QĐ-UBND** (27/06/2025) & **3553/QĐ-UBND** (30/06/2025), revised fares effective **2025-08-01**:
+  - Line 2A (Cát Linh – Hà Đông, 12 stations): Cash **9,000–19,000 VND** / Cashless **8,595–18,625 VND** (Medium stations 1–7: `13,440 / 14,000 VND`).
+  - Line 3.1 (Nhổn – Cầu Giấy, 8 stations): Cash **9,000–15,000 VND** / Cashless **8,680–14,290 VND** (Short Phú Diễn–Cầu Diễn min `8,680 / 9,000 VND`, Medium stations 1–5: `11,485 / 12,000 VND`).
+  - 1-Day Pass **40,000 VND**, Weekly Pass **160,000 VND**.
+  - Single-line 30-Day Monthly Pass: Standard **280,000 VND**, Priority / Student (−50%) **140,000 VND**.
 
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
+## Verification
 
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
-
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
-
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
-
-## Development
-
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
-
-```sh
-node tools/prepare-preview.mjs
+```powershell
 node --test tools/verify.mjs
-node tools/preview.mjs
+node ../webapp-kit/tools/test-profile.mjs . --require-confirmed
+node ../webapp-kit/tools/upgrade-fleet.mjs --apps vn-metro-pass --rebuild-offline --verify --smoke
 ```
 
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
-
-## Author and license
-
-I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
-
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+MIT License · © 2026 TaiOne

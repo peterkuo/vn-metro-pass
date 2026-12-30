@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "VN-METRO-AMOUNT-001: Exact integer VND parser (0..10000000 VND, moneyDigits=0) rejecting grouping dots, decimals, and negatives",
+      "regional": true
+    },
+    "weekdayDaysField": {
+      "kind": "field",
+      "basis": "VN-METRO-FIELD-WEEKDAYS-001: weekdayDays accepts whole integers 0..5 and retracts weeklyCommuteDays on empty, negative, decimal, or >5",
+      "regional": true
+    },
+    "weekendDaysField": {
+      "kind": "field",
+      "basis": "VN-METRO-FIELD-WEEKEND-001: weekendDays accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+      "regional": true
+    },
+    "extraTripsField": {
+      "kind": "field",
+      "basis": "VN-METRO-FIELD-EXTRA-001: extraTripsPer30d accepts whole integers 0..40 and retracts totalTrips30d on invalid values",
+      "regional": true
+    },
+    "hcmcMediumCashlessToMonthlyCliff": {
+      "kind": "boundary",
+      "basis": "VN-METRO-BOUNDARY-HCMC-MED-26: HCMC Line 1 Medium Standard flips from Cashless (0) at 24 & 25 trips (288k/300k exact tie) to Monthly Pass (2) at 26 trips (312k > 300k)",
+      "regional": true
+    },
+    "hcmcShortStudentCashlessToMonthlyCliff": {
+      "kind": "boundary",
+      "basis": "VN-METRO-BOUNDARY-HCMC-STU-26: HCMC Line 1 Short Student flips from Cashless (0) at 25 trips (150k exact tie) to Student Monthly Pass (2) at 26 trips (156k > 150k)",
+      "regional": true
+    },
+    "hanoiL2aMediumCashlessToMonthlyCliff": {
+      "kind": "boundary",
+      "basis": "VN-METRO-BOUNDARY-HN2A-MED-21: Hanoi Line 2A Medium Standard (13,440 VND cashless) flips from Cashless (0) at 20 trips (268,800 VND) to Monthly Pass (2) at 21 trips (282,240 > 280,000 VND)",
+      "regional": true
+    },
+    "hanoiL3FullCashlessToMonthlyCliff": {
+      "kind": "boundary",
+      "basis": "VN-METRO-BOUNDARY-HN3-FULL-20: Hanoi Line 3.1 Full Standard flips from Cashless (0) at 19 trips (271,510 VND) to Monthly Pass (2) at 20 trips (285,800 > 280,000 VND)",
+      "regional": true
+    }
+  }
+}

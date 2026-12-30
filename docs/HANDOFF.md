@@ -1,47 +1,21 @@
-# vn-metro-pass 接手紀錄
+# HANDOFF — `vn-metro-pass`
 
-## 施工前查核與適用條件
-
-- R227 開工、動手、送驗、複驗、交付發布前及收到更新時查共用庫 docs/RULE-DELTA.md。記錄原採用 audit 回條、條款修訂、依據版本、任務、版號與完整 SHA、補驗或沿用依據，保留前一筆。未補驗不得沿用舊通過。
-
-- R223 開工及收尾跑 `node ../webapp-kit/tools/knowledge-links.mjs inbox vn-metro-pass`，依 [知識庫](KNOWLEDGE.md) 更新宣告。記錄應複驗、提煉與不必同步的原因，投遞、實收、逐案採用證據或不適用理由、獨立複驗或覆核分列。既有投遞須追到獨立通過。R225 逐問題記 ID、版號、問題與解法、處置、依據、影響和實測，P0/P1 交獨立覆核。
-
-- [核心任務與設備適用矩陣](../tools/test-profile.json) 為唯一設定。從本專案執行 `node ../webapp-kit/tools/test-profile.mjs .` 取得同源摘要。初審用 `--packet`。開工前核對真人定案、必要硬體與支援範圍，交付前核對版號並確認，草案不算驗收通過。
-
-- 記錄查核日期、規範摘要、上次差異、適用要求及驗收證據。確認主要裝置、必要硬體、公開範圍、行動輸入、高頻手持、實物參考、Siri、多份安裝及啟動設定。
-- 逐項區分不適用、核准特例、暫緩、未驗收。記錄要求編號、原因、核准依據、限制、替代驗收與重新檢討時機。
-
-## 預覽編號
-
-使用 node tools/prepare-preview.mjs 預先編號並重建離線檔，記錄正式版與本輪預覽號。反覆預覽、提交、重試及發布均沿用本輪號碼。
-
-## 歷史版本
-
-- 「？」→「歷史版本」按需讀取 history/index.json。先列最近三個較舊版本，可展開全部。開啟另分頁並只傳語言，下載相同的固定 HTML。各版本儲存鍵分開，不替換目前頁面或安裝版本，不快取整套歷史檔。
-- 發布前確認前次遠端提交對應成功發布的版本。tools/publish.mjs 在確認預覽號後以 tools/history.mjs 擷取該提交的 offline.html、版號與原始授權。首版空清單，往後只補缺版。回補前逐版核對推送或部署紀錄、授權及儲存方式。重大風險版列入 tools/blocked-versions.json，移除索引項目和對應檔案並驗證。
-
-## 正式站瀏覽統計
-
-- 使用 taione 的 GoatCounter，限定正式站 /vn-metro-pass/ 及其 index.html。線上頂層頁面可見時只計一次，僅傳固定路徑、固定標題及隨機防快取值。不載入第三方統計腳本。此設定取代先前統計相關紀錄，搜尋驗證維持原狀。
-- 執行 node --test tools/verify.mjs 檢查私人參數隔離及離線、預覽、其他路徑不計數。發布時另核對正式請求，後台收件須獨立確認。
-
-## 共用測試清單
-
-依 webapp-kit 的 publishing.md 把 vn-metro-pass 登記到所有 App 共用的 webApps.html。測試及發布後刷新該列，確認 Local 和 GitHub Pages 連結及版本。此處記錄是否已同步，私人網路位址只留在本機。
-
-## GitHub 公開目錄與頂端驗收
-
-- 填妥並核對 tools/directory-names.json 的 18 語系當地名稱，繁簡中文均須含中文。記錄各語系顯示與搜尋驗收。發布後記錄自動登錄結果、正式連結、目錄版號與 README 來源連結。只登錄公開網站，清單本身不自列。
-- 記錄重要控制項相對安全區的額外間距、手機和平板直橫向瀏覽器與主畫面頂端清晰度。分開記錄模擬與實機結果。
-
-## 專案狀態
-
-- 依 design.md 記錄螢幕鍵盤遮擋與捲動的實機結果、模擬結果及待測項目。以電腦和實體鍵盤為主時，記錄另行確認的行動輸入範圍。
-
-- 擬真工具記錄參考來源、機型與使用場景，分開記錄實物行為、經確認的數位延伸、調整原因及待討論事項。
-
-- 初始狀態為本機計數器示範。接下來實作真正的產品、各語系、正式圖示、功能測試與公開說明。
-- 執行指令見 README.md。主畫面圖示由 tools/icons.mjs 首次產生，後續切勿覆蓋自訂圖示。offline.html 由建置工具產生，須與來源一起提交。
-- GitHub 擁有者、可見性、Pages 網址、英文 About、SEO、網站地圖、GoatCounter、Google 驗證均待該產品確認。不要沿用其他網站的帳號、憑證或驗證碼。
-- 記錄使用者決策、共用規則變更、已執行的自動測試、模擬、實機驗證與待辦。依已確認的裝置與功能範圍驗收 iOS、iPadOS、Android、桌面、主畫面啟動、單檔下載及斷網重開。
-- 分別記錄瀏覽器每次開啟自動查版、獨立安裝版問號手動更新、快取隔離、單檔不更新、離線、失敗回復和各語系說明的驗收結果。不可在使用中強制重載。
+- **版本**：`v001 · Beta`（`(A)` 類硬法規地區限定：`data-region="VN"`、`VN-SG`、`Asia/Ho_Chi_Minh`、`VND`、`[vi, en]` 雙語 UI ＋ 18 語 `tools/directory-names.json`）
+- **測試矩陣**：已確認 [tools/test-profile.json](../tools/test-profile.json)（`status: "confirmed"`、`checkedVersion: "v001"`）
+- **官方費率依據**：
+  - **胡志明市捷運 1 號線（Bến Thành – Suối Tiên，HURC1 `https://hurc.com.vn/`）**：UBND TP.HCM **Quyết định số 5327/QĐ-UBND**（21/11/2024），自 **2025-01-21** 起正式商業收費（2026 沿用）：
+    - 單程票（14 站 / 19.7 km）：非現金（EMV/QR/App）**6,000–19,000 VND**（較現金便宜 1,000 VND）、現金 **7,000–20,000 VND**（本工具提供 Short `6k/7k`、Medium `12k/13k`、Full `19k/20k` 三組官方代表區段）。
+    - 1 日票 **40,000 VND**、3 日票 **90,000 VND**。
+    - 30 天月票：一般 **300,000 VND**、學生（`Học sinh – Sinh viên`，5 折）**150,000 VND**。
+  - **河內捷運 2A 號線（Cát Linh – Hà Đông）與 3.1 號線（Nhổn – Cầu Giấy）（Hanoi Metro `https://hanoimetro.net.vn/`）**：UBND TP. Hà Nội **Quyết định số 3316/QĐ-UBND**（27/06/2025）與 **3553/QĐ-UBND**（30/06/2025），自 **2025-08-01** 起調漲生效（取代舊制 200k/100k）：
+    - 2A 號線（12 站）：現金 **9,000–19,000 VND**、非現金 **8,595–18,625 VND**（Short `8,595/9,000`、Medium 站 1–7 `13,440/14,000`、Full `18,625/19,000`，依 QĐ 3316 附錄 p.13）。
+    - 3.1 號線（8 站）：現金 **9,000–15,000 VND**、非現金 **8,680–14,290 VND**（Short Phú Diễn–Cầu Diễn 最低 `8,680/9,000`、Medium 站 1–5 `11,485/12,000`、Full `14,290/15,000`，依 QĐ 3316 附錄 p.15）。
+    - 1 日票 **40,000 VND**、週票 **160,000 VND**。
+    - 單線 30 天月票：一般 **280,000 VND**、優先／學生（5 折）**140,000 VND**。
+  - **生效窗口**：`LAW_META.effectiveFrom = "2025-08-01"`、`ruleSets[0].id = "vn-metro-2025-2026"`、`effectiveTo / reviewDue = "2027-06-30"`。
+  - **揭露排除**：30 天週期單步四捨五入（`HALF_UP(每週天數 × 2 × 30 / 7) + 額外趟數`）；比較純非現金單程票、純現金單程票與純單線月票三方案；排除 1 日／3 日／週票混買、河內捷運＋公車聯運月票（500k/250k）與免票族群（6 歲以下、60 歲以上長者、身障者、有功人員）。
+- **硬防線與架構**：
+  - 純 `BigInt` 整數 VND 運算（`moneyDigits: 0`、`calculator-kit` descriptor `lookup.exact`），17 組獨立 Oracle ＋ 8 組 R230 探針（金額 1 ＋ 欄位 3 ＋ 邊界 4）。
+  - R266 撤回護欄：`DERIVED_OUTPUT_IDS` 包含 `traceRuleVal` 與 `tierHint`，輸入無效草稿時同步撤回所有衍生輸出、規則追蹤碼、票價提示與動態橫條標籤；支援平手語意（tie-aware）、0 趟專屬提示與動態次佳名稱。
+  - 預設拒絕分享私密數據（`privacy.share: "none"` ＋ `#shareIncludeScenarioBtn`），支援雙語本地化 CSV 匯出、A4 列印與離線單檔 `offline.html`。
+- **狀態**：已完成 Codex Round-2 獨立官方法規與程式碼審核（`98/100 PASS: 0 P0 / 0 P1 / 0 P2`，17/17 Oracles）、本機 `main` commit 與 Local `catalog.mjs` 登記，待 GH 發布員單線建倉、推送與投遞 `directory-queue`。

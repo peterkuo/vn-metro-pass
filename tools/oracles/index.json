@@ -1,0 +1,907 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "vn-metro-pass",
+  "cases": [
+    {
+      "id": "VN-METRO-01-HCMC-FULLTIME-MONTHLY-WINS",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "HCMC-QD-5327-2024-MetroL1-Medium-Standard-300k"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "medium",
+        "riderTier": "standard",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "extraTripsPer30d": "2"
+      },
+      "expected": {
+        "singleCashlessVnd": "12000",
+        "singleCashVnd": "13000",
+        "monthlyPassVnd": "300000",
+        "dayPassVnd": "40000",
+        "multiDayPassVnd": "90000",
+        "weeklyCommuteDays": "5",
+        "commuteTrips30d": "43",
+        "totalTrips30d": "45",
+        "cashlessSingleTotalVnd": "540000",
+        "cashSingleTotalVnd": "585000",
+        "monthlyPassTotalVnd": "300000",
+        "cashlessVsCashSavingsVnd": "45000",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "300000",
+        "secondBestCostVnd": "540000",
+        "savingsVsNextBestVnd": "240000",
+        "savingsVsCashSingleVnd": "285000",
+        "costPerTripVnd": "6667",
+        "annualBestCostVnd": "3600000",
+        "breakEvenCashlessTrips": "25",
+        "breakEvenCashTrips": "24"
+      },
+      "derivation": [
+        "HCMC Metro Line 1 (Decision 5327/QD-UBND, commercial fares from 2025-01-21): Medium band cashless 12,000 VND, cash 13,000 VND, monthly standard 300,000 VND.",
+        "Single-step 30-day rounding: round_half_up(5 × 2 × 30 / 7) = 43 + 2 extra = 45 trips/30d.",
+        "Monthly pass 300,000 VND beats Cashless 540,000 VND by 240,000 VND (6,667 VND/trip)."
+      ]
+    },
+    {
+      "id": "VN-METRO-02-HCMC-OCCASIONAL-CASHLESS-WINS",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "HCMC-QD-5327-2024-MetroL1-Occasional-Cashless"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "medium",
+        "riderTier": "standard",
+        "weekdayDays": "2",
+        "weekendDays": "0",
+        "extraTripsPer30d": "2"
+      },
+      "expected": {
+        "weeklyCommuteDays": "2",
+        "commuteTrips30d": "17",
+        "totalTrips30d": "19",
+        "cashlessSingleTotalVnd": "228000",
+        "cashSingleTotalVnd": "247000",
+        "monthlyPassTotalVnd": "300000",
+        "cashlessVsCashSavingsVnd": "19000",
+        "cheapestOptionCode": "0",
+        "bestCostVnd": "228000",
+        "secondBestCostVnd": "247000",
+        "savingsVsNextBestVnd": "19000",
+        "savingsVsCashSingleVnd": "19000",
+        "costPerTripVnd": "12000",
+        "annualBestCostVnd": "2736000"
+      },
+      "derivation": [
+        "2 wd/wk: round_half_up(4 × 30 / 7) = 17 + 2 = 19 trips/30d.",
+        "Cashless 19 × 12,000 = 228,000 VND beats Cash 247,000 VND by 19,000 VND and Monthly 300,000 VND by 72,000 VND."
+      ]
+    },
+    {
+      "id": "VN-METRO-03-HCMC-STUDENT-SHORT-MONTHLY-WINS",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "HCMC-QD-5327-2024-MetroL1-Short-Student-150k"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "short",
+        "riderTier": "student",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "extraTripsPer30d": "2"
+      },
+      "expected": {
+        "singleCashlessVnd": "6000",
+        "singleCashVnd": "7000",
+        "monthlyPassVnd": "150000",
+        "totalTrips30d": "45",
+        "cashlessSingleTotalVnd": "270000",
+        "cashSingleTotalVnd": "315000",
+        "monthlyPassTotalVnd": "150000",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "150000",
+        "secondBestCostVnd": "270000",
+        "savingsVsNextBestVnd": "120000",
+        "savingsVsCashSingleVnd": "165000",
+        "costPerTripVnd": "3333",
+        "breakEvenCashlessTrips": "25",
+        "breakEvenCashTrips": "22"
+      },
+      "derivation": [
+        "HCMC Student Monthly Pass 150,000 VND (50% off) vs Short band 6,000 cashless / 7,000 cash.",
+        "45 trips: Monthly 150,000 VND beats Cashless 270,000 VND by 120,000 VND (3,333 VND/trip)."
+      ]
+    },
+    {
+      "id": "VN-METRO-04-HANOI-L2A-DAILY-MONTHLY-WINS",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "Hanoi-QD-3316-3553-2025-Line2A-Monthly-280k"
+      ],
+      "input": {
+        "metroLine": "hn_l2a",
+        "distanceBand": "medium",
+        "riderTier": "standard",
+        "weekdayDays": "5",
+        "weekendDays": "1",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "singleCashlessVnd": "13440",
+        "singleCashVnd": "14000",
+        "monthlyPassVnd": "280000",
+        "dayPassVnd": "40000",
+        "multiDayPassVnd": "160000",
+        "weeklyCommuteDays": "6",
+        "commuteTrips30d": "51",
+        "totalTrips30d": "51",
+        "cashlessSingleTotalVnd": "685440",
+        "cashSingleTotalVnd": "714000",
+        "monthlyPassTotalVnd": "280000",
+        "cashlessVsCashSavingsVnd": "28560",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "280000",
+        "secondBestCostVnd": "685440",
+        "savingsVsNextBestVnd": "405440",
+        "savingsVsCashSingleVnd": "434000",
+        "costPerTripVnd": "5490",
+        "annualBestCostVnd": "3360000",
+        "breakEvenCashlessTrips": "21",
+        "breakEvenCashTrips": "20"
+      },
+      "derivation": [
+        "Hanoi Metro Line 2A revised 2025-08-01 (Decisions 3316 & 3553/QD-UBND, Appendix p.13 stations 1-7): cashless 13,440 VND, cash 14,000 VND, Monthly standard 280,000 VND.",
+        "6 d/wk: round_half_up(12 × 30 / 7) = 51 trips/30d -> Monthly 280,000 VND saves 405,440 VND vs Cashless 685,440 VND."
+      ]
+    },
+    {
+      "id": "VN-METRO-05-HCMC-FULL-LINE-STANDARD",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "HCMC-QD-5327-2024-MetroL1-FullLine-19k-20k"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "full",
+        "riderTier": "standard",
+        "weekdayDays": "4",
+        "weekendDays": "0",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "singleCashlessVnd": "19000",
+        "singleCashVnd": "20000",
+        "monthlyPassVnd": "300000",
+        "totalTrips30d": "34",
+        "cashlessSingleTotalVnd": "646000",
+        "cashSingleTotalVnd": "680000",
+        "monthlyPassTotalVnd": "300000",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "300000",
+        "secondBestCostVnd": "646000",
+        "savingsVsNextBestVnd": "346000",
+        "breakEvenCashlessTrips": "16",
+        "breakEvenCashTrips": "15"
+      },
+      "derivation": [
+        "HCMC Line 1 full line (Ben Thanh - Suoi Tien): 19,000 cashless / 20,000 cash.",
+        "4 d/wk = 34 trips/30d -> Monthly 300,000 VND saves 346,000 VND vs Cashless 646,000 VND."
+      ]
+    },
+    {
+      "id": "VN-METRO-06-HANOI-L2A-FULL-STUDENT",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "Hanoi-QD-3316-3553-2025-Line2A-Full-Student-140k"
+      ],
+      "input": {
+        "metroLine": "hn_l2a",
+        "distanceBand": "full",
+        "riderTier": "student",
+        "weekdayDays": "4",
+        "weekendDays": "1",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "singleCashlessVnd": "18625",
+        "singleCashVnd": "19000",
+        "monthlyPassVnd": "140000",
+        "weeklyCommuteDays": "5",
+        "totalTrips30d": "43",
+        "cashlessSingleTotalVnd": "800875",
+        "cashSingleTotalVnd": "817000",
+        "monthlyPassTotalVnd": "140000",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "140000",
+        "secondBestCostVnd": "800875",
+        "savingsVsNextBestVnd": "660875",
+        "breakEvenCashlessTrips": "8",
+        "breakEvenCashTrips": "8"
+      },
+      "derivation": [
+        "Hanoi Line 2A full line (12 stations): cashless 18,625 VND, cash 19,000 VND, Priority/Student Monthly 140,000 VND.",
+        "43 trips -> Monthly 140,000 VND saves 660,875 VND vs Cashless 800,875 VND."
+      ]
+    },
+    {
+      "id": "VN-METRO-07-HANOI-L3-FULL-STANDARD",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "Hanoi-QD-3316-3553-2025-Line3-Full-Standard-280k"
+      ],
+      "input": {
+        "metroLine": "hn_l3",
+        "distanceBand": "full",
+        "riderTier": "standard",
+        "weekdayDays": "5",
+        "weekendDays": "0",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "singleCashlessVnd": "14290",
+        "singleCashVnd": "15000",
+        "monthlyPassVnd": "280000",
+        "totalTrips30d": "43",
+        "cashlessSingleTotalVnd": "614470",
+        "cashSingleTotalVnd": "645000",
+        "monthlyPassTotalVnd": "280000",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "280000",
+        "secondBestCostVnd": "614470",
+        "savingsVsNextBestVnd": "334470",
+        "breakEvenCashlessTrips": "20",
+        "breakEvenCashTrips": "19"
+      },
+      "derivation": [
+        "Hanoi Line 3.1 (Nhon - Cau Giay, 8 stations): full line cashless 14,290 VND, cash 15,000 VND, Monthly 280,000 VND.",
+        "43 trips -> Monthly 280,000 VND saves 334,470 VND vs Cashless 614,470 VND."
+      ]
+    },
+    {
+      "id": "VN-METRO-08-HANOI-L3-SHORT-OCCASIONAL",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "Hanoi-QD-3316-3553-2025-Line3-Short-Occasional"
+      ],
+      "input": {
+        "metroLine": "hn_l3",
+        "distanceBand": "short",
+        "riderTier": "standard",
+        "weekdayDays": "2",
+        "weekendDays": "0",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "singleCashlessVnd": "8680",
+        "singleCashVnd": "9000",
+        "monthlyPassVnd": "280000",
+        "totalTrips30d": "17",
+        "cashlessSingleTotalVnd": "147560",
+        "cashSingleTotalVnd": "153000",
+        "monthlyPassTotalVnd": "280000",
+        "cheapestOptionCode": "0",
+        "bestCostVnd": "147560",
+        "secondBestCostVnd": "153000",
+        "savingsVsNextBestVnd": "5440",
+        "breakEvenCashlessTrips": "33",
+        "breakEvenCashTrips": "32"
+      },
+      "derivation": [
+        "Hanoi Line 3.1 short (QD 3316 Appendix p.15 Phu Dien-Cau Dien min): 8,680 cashless / 9,000 cash. 17 trips -> Cashless 147,560 VND beats Cash 153,000 VND by 5,440 VND."
+      ]
+    },
+    {
+      "id": "VN-METRO-09-HCMC-MEDIUM-25TRIPS-EXACT-TIE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "HCMC-QD-5327-2024-ExactTie-25Trips-300k"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "medium",
+        "riderTier": "standard",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "25"
+      },
+      "expected": {
+        "totalTrips30d": "25",
+        "cashlessSingleTotalVnd": "300000",
+        "cashSingleTotalVnd": "325000",
+        "monthlyPassTotalVnd": "300000",
+        "cheapestOptionCode": "0",
+        "bestCostVnd": "300000",
+        "secondBestCostVnd": "300000",
+        "savingsVsNextBestVnd": "0"
+      },
+      "derivation": [
+        "Exact tie: 25 × 12,000 = 300,000 VND == Monthly Pass 300,000 VND -> Cashless (0) tie-breaks cleanly with 0 VND diff."
+      ]
+    },
+    {
+      "id": "VN-METRO-10-HCMC-MEDIUM-26TRIPS-MONTHLY-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "HCMC-QD-5327-2024-BreakEven-26Trips"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "medium",
+        "riderTier": "standard",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "26"
+      },
+      "expected": {
+        "totalTrips30d": "26",
+        "cashlessSingleTotalVnd": "312000",
+        "cashSingleTotalVnd": "338000",
+        "monthlyPassTotalVnd": "300000",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "300000",
+        "secondBestCostVnd": "312000",
+        "savingsVsNextBestVnd": "12000"
+      },
+      "derivation": [
+        "26 × 12,000 = 312,000 VND > 300,000 VND -> Monthly Pass wins by 12,000 VND."
+      ]
+    },
+    {
+      "id": "VN-METRO-11-HCMC-SHORT-STUDENT-25TRIPS-EXACT-TIE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "HCMC-QD-5327-2024-Student-ExactTie-25Trips-150k"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "short",
+        "riderTier": "student",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "25"
+      },
+      "expected": {
+        "totalTrips30d": "25",
+        "cashlessSingleTotalVnd": "150000",
+        "cashSingleTotalVnd": "175000",
+        "monthlyPassTotalVnd": "150000",
+        "cheapestOptionCode": "0",
+        "bestCostVnd": "150000",
+        "secondBestCostVnd": "150000",
+        "savingsVsNextBestVnd": "0"
+      },
+      "derivation": [
+        "Exact tie: 25 × 6,000 = 150,000 VND == Student Monthly 150,000 VND -> Cashless (0) wins tie-break with 0 VND diff."
+      ]
+    },
+    {
+      "id": "VN-METRO-12-HANOI-L2A-MEDIUM-20TRIPS-CASHLESS-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "Hanoi-QD-3316-3553-2025-Line2A-Medium-20Trips"
+      ],
+      "input": {
+        "metroLine": "hn_l2a",
+        "distanceBand": "medium",
+        "riderTier": "standard",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "20"
+      },
+      "expected": {
+        "totalTrips30d": "20",
+        "cashlessSingleTotalVnd": "268800",
+        "cashSingleTotalVnd": "280000",
+        "monthlyPassTotalVnd": "280000",
+        "cheapestOptionCode": "0",
+        "bestCostVnd": "268800",
+        "secondBestCostVnd": "280000",
+        "savingsVsNextBestVnd": "11200"
+      },
+      "derivation": [
+        "20 × 13,440 = 268,800 VND < 280,000 VND -> Cashless wins by 11,200 VND."
+      ]
+    },
+    {
+      "id": "VN-METRO-13-HANOI-L2A-MEDIUM-21TRIPS-MONTHLY-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "Hanoi-QD-3316-3553-2025-Line2A-Medium-21Trips"
+      ],
+      "input": {
+        "metroLine": "hn_l2a",
+        "distanceBand": "medium",
+        "riderTier": "standard",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "21"
+      },
+      "expected": {
+        "totalTrips30d": "21",
+        "cashlessSingleTotalVnd": "282240",
+        "cashSingleTotalVnd": "294000",
+        "monthlyPassTotalVnd": "280000",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "280000",
+        "secondBestCostVnd": "282240",
+        "savingsVsNextBestVnd": "2240"
+      },
+      "derivation": [
+        "21 × 13,440 = 282,240 VND > 280,000 VND -> Monthly Pass wins by 2,240 VND."
+      ]
+    },
+    {
+      "id": "VN-METRO-14-HANOI-L3-MEDIUM-STUDENT-13TRIPS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "Hanoi-QD-3316-3553-2025-Line3-Student-13Trips"
+      ],
+      "input": {
+        "metroLine": "hn_l3",
+        "distanceBand": "medium",
+        "riderTier": "student",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "13"
+      },
+      "expected": {
+        "singleCashlessVnd": "11485",
+        "singleCashVnd": "12000",
+        "monthlyPassVnd": "140000",
+        "totalTrips30d": "13",
+        "cashlessSingleTotalVnd": "149305",
+        "cashSingleTotalVnd": "156000",
+        "monthlyPassTotalVnd": "140000",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "140000",
+        "secondBestCostVnd": "149305",
+        "savingsVsNextBestVnd": "9305",
+        "breakEvenCashlessTrips": "13",
+        "breakEvenCashTrips": "12"
+      },
+      "derivation": [
+        "Hanoi Line 3.1 Student Monthly 140,000 VND vs 13 × 11,485 (QD 3316 Appendix p.15 stations 1-5) = 149,305 VND -> Monthly wins by 9,305 VND."
+      ]
+    },
+    {
+      "id": "VN-METRO-15-ZERO-TRIPS-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "VN-Metro-ZeroTrips-SafeDivision"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "medium",
+        "riderTier": "standard",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "0"
+      },
+      "expected": {
+        "weeklyCommuteDays": "0",
+        "totalTrips30d": "0",
+        "cashlessSingleTotalVnd": "0",
+        "cashSingleTotalVnd": "0",
+        "monthlyPassTotalVnd": "300000",
+        "cheapestOptionCode": "0",
+        "bestCostVnd": "0",
+        "secondBestCostVnd": "0",
+        "savingsVsNextBestVnd": "0",
+        "costPerTripVnd": "0",
+        "annualBestCostVnd": "0"
+      },
+      "derivation": [
+        "0 trips/30d -> Single costs 0 VND and costPerTripVnd cleanly returns 0 without division by zero."
+      ]
+    },
+    {
+      "id": "VN-METRO-16-MAX-BOUNDARY-7DAYS-40EXTRA",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "HCMC-QD-5327-2024-MaxBoundary-100Trips"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "full",
+        "riderTier": "standard",
+        "weekdayDays": "5",
+        "weekendDays": "2",
+        "extraTripsPer30d": "40"
+      },
+      "expected": {
+        "weeklyCommuteDays": "7",
+        "commuteTrips30d": "60",
+        "totalTrips30d": "100",
+        "cashlessSingleTotalVnd": "1900000",
+        "cashSingleTotalVnd": "2000000",
+        "monthlyPassTotalVnd": "300000",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "300000",
+        "secondBestCostVnd": "1900000",
+        "savingsVsNextBestVnd": "1600000",
+        "savingsVsCashSingleVnd": "1700000",
+        "costPerTripVnd": "3000"
+      },
+      "derivation": [
+        "Max bounds (5 wd + 2 we = 7 d/wk -> 60 commute + 40 extra = 100 trips/30d): Monthly 300,000 VND saves 1,600,000 VND vs Cashless 1,900,000 VND (3,000 VND/trip)."
+      ]
+    },
+    {
+      "id": "VN-METRO-17-HANOI-L3-SHORT-32TRIPS-CASHLESS-WINS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "Hanoi-QD-3316-2025-Line3-Short-8680-32Trips"
+      ],
+      "input": {
+        "metroLine": "hn_l3",
+        "distanceBand": "short",
+        "riderTier": "standard",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "32"
+      },
+      "expected": {
+        "singleCashlessVnd": "8680",
+        "singleCashVnd": "9000",
+        "monthlyPassVnd": "280000",
+        "totalTrips30d": "32",
+        "cashlessSingleTotalVnd": "277760",
+        "cashSingleTotalVnd": "288000",
+        "monthlyPassTotalVnd": "280000",
+        "cheapestOptionCode": "0",
+        "bestCostVnd": "277760",
+        "secondBestCostVnd": "280000",
+        "savingsVsNextBestVnd": "2240",
+        "breakEvenCashlessTrips": "33",
+        "breakEvenCashTrips": "32"
+      },
+      "derivation": [
+        "Hanoi Line 3.1 Short minimum cashless fare 8,680 VND (Phu Dien-Cau Dien, QD 3316 Appendix p.15): 32 × 8,680 = 277,760 VND < 280,000 VND Monthly Pass -> Cashless wins by 2,240 VND (break-even is 33 trips)."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "VN-METRO-AMOUNT-001: Exact integer VND parser (0..10000000 VND, moneyDigits=0) rejecting grouping dots, decimals, and negatives",
+      "digits": 0,
+      "decimal": ",",
+      "group": ".",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "10000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "300.000",
+        null
+      ],
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "6000",
+          6000
+        ],
+        [
+          "280000",
+          280000
+        ],
+        [
+          "300000",
+          300000
+        ],
+        [
+          "12000,5",
+          null
+        ],
+        [
+          "-1",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "weekdayDaysField": {
+        "basis": "VN-METRO-FIELD-WEEKDAYS-001: weekdayDays accepts whole integers 0..5 and retracts weeklyCommuteDays on empty, negative, decimal, or >5",
+        "field": "weekdayDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "5",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "3,5",
+            null
+          ],
+          [
+            "6",
+            null
+          ],
+          [
+            "0",
+            0
+          ],
+          [
+            "5",
+            5
+          ]
+        ]
+      },
+      "weekendDaysField": {
+        "basis": "VN-METRO-FIELD-WEEKEND-001: weekendDays accepts whole integers 0..2 (keeping weekday+weekend <= 7) and retracts on invalid values",
+        "field": "weekendDays",
+        "outputId": "weeklyCommuteDays",
+        "valid": [
+          "0",
+          5
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "1,5",
+            null
+          ],
+          [
+            "3",
+            null
+          ],
+          [
+            "0",
+            5
+          ],
+          [
+            "2",
+            7
+          ]
+        ]
+      },
+      "extraTripsField": {
+        "basis": "VN-METRO-FIELD-EXTRA-001: extraTripsPer30d accepts whole integers 0..40 and retracts totalTrips30d on invalid values",
+        "field": "extraTripsPer30d",
+        "outputId": "totalTrips30d",
+        "valid": [
+          "2",
+          45
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "2,5",
+            null
+          ],
+          [
+            "41",
+            null
+          ],
+          [
+            "0",
+            43
+          ],
+          [
+            "40",
+            83
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "hcmcMediumCashlessToMonthlyCliff": {
+        "basis": "VN-METRO-BOUNDARY-HCMC-MED-26: HCMC Line 1 Medium Standard flips from Cashless (0) at 24 & 25 trips (288k/300k exact tie) to Monthly Pass (2) at 26 trips (312k > 300k)",
+        "field": "extraTripsPer30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "metroLine": "hcmc_l1",
+            "distanceBand": "medium",
+            "riderTier": "standard",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "24"
+          },
+          0
+        ],
+        "at": [
+          {
+            "metroLine": "hcmc_l1",
+            "distanceBand": "medium",
+            "riderTier": "standard",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "25"
+          },
+          0
+        ],
+        "after": [
+          {
+            "metroLine": "hcmc_l1",
+            "distanceBand": "medium",
+            "riderTier": "standard",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "26"
+          },
+          2
+        ]
+      },
+      "hcmcShortStudentCashlessToMonthlyCliff": {
+        "basis": "VN-METRO-BOUNDARY-HCMC-STU-26: HCMC Line 1 Short Student flips from Cashless (0) at 25 trips (150k exact tie) to Student Monthly Pass (2) at 26 trips (156k > 150k)",
+        "field": "extraTripsPer30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "metroLine": "hcmc_l1",
+            "distanceBand": "short",
+            "riderTier": "student",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "24"
+          },
+          0
+        ],
+        "at": [
+          {
+            "metroLine": "hcmc_l1",
+            "distanceBand": "short",
+            "riderTier": "student",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "25"
+          },
+          0
+        ],
+        "after": [
+          {
+            "metroLine": "hcmc_l1",
+            "distanceBand": "short",
+            "riderTier": "student",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "26"
+          },
+          2
+        ]
+      },
+      "hanoiL2aMediumCashlessToMonthlyCliff": {
+        "basis": "VN-METRO-BOUNDARY-HN2A-MED-21: Hanoi Line 2A Medium Standard (13,440 VND cashless) flips from Cashless (0) at 20 trips (268,800 VND) to Monthly Pass (2) at 21 trips (282,240 > 280,000 VND)",
+        "field": "extraTripsPer30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "metroLine": "hn_l2a",
+            "distanceBand": "medium",
+            "riderTier": "standard",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "20"
+          },
+          0
+        ],
+        "at": [
+          {
+            "metroLine": "hn_l2a",
+            "distanceBand": "medium",
+            "riderTier": "standard",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "21"
+          },
+          2
+        ],
+        "after": [
+          {
+            "metroLine": "hn_l2a",
+            "distanceBand": "medium",
+            "riderTier": "standard",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "22"
+          },
+          2
+        ]
+      },
+      "hanoiL3FullCashlessToMonthlyCliff": {
+        "basis": "VN-METRO-BOUNDARY-HN3-FULL-20: Hanoi Line 3.1 Full Standard flips from Cashless (0) at 19 trips (271,510 VND) to Monthly Pass (2) at 20 trips (285,800 > 280,000 VND)",
+        "field": "extraTripsPer30d",
+        "outputId": "cheapestOptionCode",
+        "before": [
+          {
+            "metroLine": "hn_l3",
+            "distanceBand": "full",
+            "riderTier": "standard",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "19"
+          },
+          0
+        ],
+        "at": [
+          {
+            "metroLine": "hn_l3",
+            "distanceBand": "full",
+            "riderTier": "standard",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "20"
+          },
+          2
+        ],
+        "after": [
+          {
+            "metroLine": "hn_l3",
+            "distanceBand": "full",
+            "riderTier": "standard",
+            "weekdayDays": "0",
+            "weekendDays": "0",
+            "extraTripsPer30d": "21"
+          },
+          2
+        ]
+      }
+    }
+  }
+}

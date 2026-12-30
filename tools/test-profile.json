@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "draft",
+  "status": "confirmed",
   "device": "general",
   "checkedVersion": "v001",
   "sources": [
@@ -9,15 +9,15 @@
       "kind": "approved",
       "source": "webapp-kit/design.md",
       "section": "適用範圍與裝置優先順序",
-      "scope": "一般全裝置工具的共同起點",
-      "reason": "依實際用途確認輸入與支援範圍",
+      "scope": "越南胡志明市捷運 1 號線（HURC1）與河內捷運 2A／3.1 號線（Hanoi Metro）30 天月票 vs 非現金／現金單程票之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
       "version": "R219 r3"
     }
   ],
   "tasks": [
     {
-      "id": "main",
-      "name": "完成一次主要操作",
+      "id": "vn-metro-pass-comparison",
+      "name": "切換胡志明市 1 號線／河內 2A／河內 3.1、短中長全線距離段、一般／學生票別、4 種預設情境與每週平日／週末天數，並核對 30 天最省方案與三向成本比較條",
       "sources": [
         "devices"
       ],
@@ -37,9 +37,9 @@
             "max": [1024, 1366]
           },
           "dpr": [1],
-          "minimum": "可觸控並讀到結果",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "行動直向操作"
+          "minimum": "頂列 ≤ 56px，首屏即見 30 天最省捷運方案、三向成本比較條與月票損益平衡趟數",
+          "fallback": "保留完整整數輸入、加減步進與純文字複製區",
+          "reason": "越南通勤族於手機在 HCMC Metro HURC App 或車站購票前快速比對月票與非現金／現金單程票"
         },
         {
           "id": "landscape",
@@ -56,9 +56,9 @@
             "max": [1366, 1024]
           },
           "dpr": [1],
-          "minimum": "可觸控並讀到結果",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "旋轉後仍可完成操作"
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
         },
         {
           "id": "desktop",
@@ -76,9 +76,9 @@
             "max": [1920, 1080]
           },
           "dpr": [1],
-          "minimum": "可用滑鼠或鍵盤操作",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "桌面與分割視窗"
+          "minimum": "1280×800 左輸入右結果雙欄一屏收盡，支援鍵盤輸入、UTF-8 CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器規劃通勤預算與比對胡志明市／河內捷運費率"
         }
       ]
     }
