@@ -154,7 +154,7 @@ const messages = {
     pastUnavailable: 'Lịch sử phiên bản không khả dụng khi ngoại tuyến.',
     installApple: 'Mở bằng Safari, chạm nút Chia sẻ và chọn “Thêm vào Màn hình chính”.',
     installAndroid: 'Mở bằng Chrome, mở trình đơn và chọn “Cài đặt ứng dụng” hoặc “Thêm vào Màn hình chính”.',
-    author: 'Phát triển bởi TaiOne · 100% cục bộ · Mã nguồn mở (MIT)',
+    author: "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
     moreApps: 'Xem thêm ứng dụng của TaiOne ↗',
     moreAppsAria: 'Khám phá thêm ứng dụng của TaiOne',
     feedback: 'Báo lỗi / góp ý / đề xuất'
@@ -314,7 +314,7 @@ const messages = {
     pastUnavailable: 'Version history is unavailable offline.',
     installApple: 'Open in Safari, tap Share, then choose “Add to Home Screen”.',
     installAndroid: 'Open in Chrome, open the menu, then choose “Install app” or “Add to Home screen”.',
-    author: 'Built by TaiOne · 100% local calculator · Open source (MIT)',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     moreApps: 'More apps by TaiOne ↗',
     moreAppsAria: 'Discover more apps by TaiOne',
     feedback: 'Report a bug / suggestion / idea'
