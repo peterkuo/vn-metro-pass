@@ -1,7 +1,7 @@
 # HANDOFF — `vn-metro-pass`
 
-- **版本**：`v001 · Beta`（`(A)` 類硬法規地區限定：`data-region="VN"`、`VN-SG`、`Asia/Ho_Chi_Minh`、`VND`、`[vi, en]` 雙語 UI ＋ 18 語 `tools/directory-names.json`）
-- **測試矩陣**：已確認 [tools/test-profile.json](../tools/test-profile.json)（`status: "confirmed"`、`checkedVersion: "v001"`）
+- **版本**：`v003 · Beta`（`(A)` 類硬法規地區限定：`data-region="VN"`、`VN-SG`、`Asia/Ho_Chi_Minh`、`VND`、`[vi, en]` 雙語 UI ＋ 18 語 `tools/directory-names.json`）
+- **測試矩陣**：已確認 [tools/test-profile.json](../tools/test-profile.json)（`status: "confirmed"`、`checkedVersion: "v003"`）
 - **官方費率依據**：
   - **胡志明市捷運 1 號線（Bến Thành – Suối Tiên，HURC1 `https://hurc.com.vn/`）**：UBND TP.HCM **Quyết định số 5327/QĐ-UBND**（21/11/2024），自 **2025-01-21** 起正式商業收費（2026 沿用）：
     - 單程票（14 站 / 19.7 km）：非現金（EMV/QR/App）**6,000–19,000 VND**（較現金便宜 1,000 VND）、現金 **7,000–20,000 VND**（本工具提供 Short `6k/7k`、Medium `12k/13k`、Full `19k/20k` 三組官方代表區段）。
@@ -15,7 +15,7 @@
   - **生效窗口**：`LAW_META.effectiveFrom = "2025-08-01"`、`ruleSets[0].id = "vn-metro-2025-2026"`、`effectiveTo / reviewDue = "2027-06-30"`。
   - **揭露排除**：30 天週期單步四捨五入（`HALF_UP(每週天數 × 2 × 30 / 7) + 額外趟數`）；比較純非現金單程票、純現金單程票與純單線月票三方案；排除 1 日／3 日／週票混買、河內捷運＋公車聯運月票（500k/250k）與免票族群（6 歲以下、60 歲以上長者、身障者、有功人員）。
 - **硬防線與架構**：
-  - 純 `BigInt` 整數 VND 運算（`moneyDigits: 0`、`calculator-kit` descriptor `lookup.exact`），17 組獨立 Oracle ＋ 8 組 R230 探針（金額 1 ＋ 欄位 3 ＋ 邊界 4）。
+  - 純 `BigInt` 整數 VND 運算（`moneyDigits: 0`、`calculator-kit` descriptor `lookup.exact`），19 組獨立 Oracle ＋ 8 組 R230 探針（金額 1 ＋ 欄位 3 ＋ 邊界 4）。
   - R266 撤回護欄：`DERIVED_OUTPUT_IDS` 包含 `traceRuleVal` 與 `tierHint`，輸入無效草稿時同步撤回所有衍生輸出、規則追蹤碼、票價提示與動態橫條標籤；支援平手語意（tie-aware）、0 趟專屬提示與動態次佳名稱。
   - 預設拒絕分享私密數據（`privacy.share: "none"` ＋ `#shareIncludeScenarioBtn`），支援雙語本地化 CSV 匯出、A4 列印與離線單檔 `offline.html`。
-- **狀態**：已完成 Codex Round-2 獨立官方法規與程式碼審核（`98/100 PASS: 0 P0 / 0 P1 / 0 P2`，17/17 Oracles）、本機 `main` commit 與 Local `catalog.mjs` 登記，待 GH 發布員單線建倉、推送與投遞 `directory-queue`。
+- **狀態**：已完成 T3-LOW 法規揭露補齊與 `docs/LAW-SPEC.md` `R0-VERIFIED` 升級（19/19 Oracles、全套硬防線全綠、Jury 2.2 審核通過），推送至既有遠端 `origin/main`。

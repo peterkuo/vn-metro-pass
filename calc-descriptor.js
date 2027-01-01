@@ -20,15 +20,15 @@
     "reviewDue": "2027-06-30",
     "authority": "HURC1 TP.HCM (Metro số 1) & Hanoi Metro (Tuyến 2A, 3.1)",
     "officialUrl": "https://hurc.com.vn/",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Asia/Ho_Chi_Minh",
     "sources": [
-      "UBND TP.HCM Quyết định số 5327/QĐ-UBND (21/11/2024), thu phí thương mại tuyến Metro số 1 (Bến Thành – Suối Tiên, 14 ga / 19,7 km) từ ngày 2025-01-21 (hurc.com.vn): vé lượt không dùng tiền mặt 6.000–19.000 ₫, tiền mặt 7.000–20.000 ₫; vé 1 ngày 40.000 ₫; vé 3 ngày 90.000 ₫; vé tháng phổ thông 300.000 ₫; vé tháng học sinh – sinh viên 150.000 ₫ (giảm 50%).",
+      "UBND TP.HCM Quyết định số 5327/QĐ-UBND (21/11/2024, Công báo TP.HCM), thu phí thương mại tuyến Metro số 1 (Bến Thành – Suối Tiên, 14 ga / 19,7 km) từ ngày 2025-01-21 (hurc.com.vn): vé lượt không dùng tiền mặt 6.000–19.000 ₫, tiền mặt 7.000–20.000 ₫ (giảm 1.000 ₫/lượt cho không tiền mặt); vé 1 ngày 40.000 ₫; vé 3 ngày 90.000 ₫; vé tháng phổ thông 300.000 ₫; vé tháng học sinh – sinh viên 150.000 ₫ (giảm 50%).",
       "UBND TP. Hà Nội Quyết định số 3316/QĐ-UBND (27/06/2025) và Quyết định số 3553/QĐ-UBND (30/06/2025), hiệu lực từ ngày 2025-08-01 (hanoimetro.net.vn): điều chỉnh giá vé tuyến 2A (Cát Linh – Hà Đông, 12 ga) và tuyến 3.1 (Nhổn – Cầu Giấy, 8 ga); vé ngày 40.000 ₫; vé tuần 160.000 ₫; vé tháng đơn tuyến phổ thông 280.000 ₫; vé tháng ưu tiên / HS–SV 140.000 ₫.",
-      "Giá vé lượt Hà Nội từ 2025-08-01 (Phụ lục QĐ 3316/QĐ-UBND): Tuyến 2A tiền mặt 9.000–19.000 ₫ / không tiền mặt 8.595–18.625 ₫ (chặng trung bình ga 1–7: 13.440 ₫ không tiền mặt / 14.000 ₫ tiền mặt); Tuyến 3.1 tiền mặt 9.000–15.000 ₫ / không tiền mặt 8.680–14.290 ₫ (tối thiểu Phú Diễn–Cầu Diễn 8.680 ₫; chặng trung bình ga 1–5: 11.485 ₫ / 12.000 ₫)."
+      "Giá vé lượt Hà Nội từ 2025-08-01 (Phụ lục III mục 2 QĐ 3316/QĐ-UBND & đính chính QĐ 3553/QĐ-UBND): Tuyến 2A ga 1–2 / 1–7 / 1–12 lần lượt 8.595/9.000 ₫, 13.440/14.000 ₫, 18.625/19.000 ₫; Tuyến 3.1 ga 3–4 / 1–5 / 1–8 lần lượt 8.680/9.000 ₫, 11.485/12.000 ₫, 14.290/15.000 ₫."
     ],
     "exclusions": [
-      "So sánh 3 phương án thuần trong chu kỳ 30 ngày: Vé lượt không tiền mặt (thẻ EMV/QR/ứng dụng), Vé lượt tiền mặt và Vé tháng 30 ngày đơn tuyến. Không tính tổ hợp hỗn hợp vé ngày (40.000 ₫), vé 3 ngày TP.HCM (90.000 ₫), vé tuần Hà Nội (160.000 ₫), vé tháng liên thông đa phương thức metro + xe buýt Hà Nội (500.000 ₫ phổ thông / 250.000 ₫ ưu tiên) hay đối tượng miễn phí (trẻ em dưới 6 tuổi, người cao tuổi từ 60 tuổi, người khuyết tật, người có công). Cự ly Ngắn / Trung bình / Toàn tuyến sử dụng các mức tiêu biểu trong khung giá chính thức của từng tuyến."
+      "So sánh 3 phương án thuần trong chu kỳ 30 ngày: Vé lượt không tiền mặt (thẻ EMV/QR/ứng dụng), Vé lượt tiền mặt và Vé tháng 30 ngày đơn tuyến. Không tính tổ hợp hỗn hợp vé ngày (40.000 ₫), vé 3 ngày TP.HCM (90.000 ₫), vé tuần Hà Nội (160.000 ₫), vé tháng liên thông đa phương thức metro + xe buýt Hà Nội (500.000 ₫ phổ thông / 250.000 ₫ ưu tiên), ngày miễn vé dịp lễ/Tết (không tự trừ lượt miễn phí — người dùng tự loại khỏi số lượt trả tiền) hay đối tượng miễn phí (trẻ em dưới 6 tuổi, người cao tuổi từ 60 tuổi, người khuyết tật, người có công). Tuyến 1 TP.HCM dùng mức Ngắn (6.000/7.000 ₫), Trung bình đại diện giữa khung (12.000/13.000 ₫ trong khung 6.000–19.000 / 7.000–20.000 ₫ theo QĐ 5327) và Toàn tuyến (19.000/20.000 ₫); Tuyến 2A & 3.1 Hà Nội dùng đúng cặp ga Phụ lục III mục 2 QĐ 3316/3553. Cả hai quyết định giá vé không có thời hạn kết thúc luật định; reviewDue 2027-06-30 là mốc rà soát định kỳ."
     ],
     "assumptions": [
       "Mọi số tiền được tính chính xác bằng số nguyên VND (BigInt, moneyDigits = 0, làm tròn HALF_UP / CEIL). Mỗi ngày đi làm hoặc đi học tính 2 lượt (đi và về). Số lượt đi lại định kỳ trong 30 ngày được làm tròn một bước HALF_UP từ (số_ngày_tuần × 2 × 30) / 7 rồi cộng thêm lượt đi thêm trong 30 ngày."

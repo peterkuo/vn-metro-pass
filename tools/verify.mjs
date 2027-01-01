@@ -104,6 +104,22 @@ test('Vietnam 2025-2026 HCMC & Hanoi Metro statutory tariff calculations & disti
   assert.equal(zero.cheapestOptionCode, 0);
   assert.equal(zero.bestCostVnd, 0);
   assert.equal(zero.costPerTripVnd, 0);
+
+  // 7. LAW-SPEC Case 2 (HCMC Full, 16 trips) -> Monthly 300k beats Cashless 304k (by 4k) and Cash 320k (by 20k)
+  const c2 = computeMetroPass({ metroLine: 'hcmc_l1', distanceBand: 'full', riderTier: 'standard', weekdayDays: '0', weekendDays: '0', extraTripsPer30d: '16' });
+  assert.equal(c2.cheapestOptionCode, 2);
+  assert.equal(c2.cashlessSingleTotalVnd, 304000);
+  assert.equal(c2.cashSingleTotalVnd, 320000);
+  assert.equal(c2.savingsVsNextBestVnd, 4000);
+  assert.equal(c2.savingsVsCashSingleVnd, 20000);
+
+  // 8. LAW-SPEC Case 3 (HCMC Student Short, 22 trips) -> Cashless 132k beats Monthly 150k < Cash 154k
+  const c3 = computeMetroPass({ metroLine: 'hcmc_l1', distanceBand: 'short', riderTier: 'student', weekdayDays: '0', weekendDays: '0', extraTripsPer30d: '22' });
+  assert.equal(c3.cheapestOptionCode, 0);
+  assert.equal(c3.cashlessSingleTotalVnd, 132000);
+  assert.equal(c3.cashSingleTotalVnd, 154000);
+  assert.equal(c3.monthlyPassTotalVnd, 150000);
+  assert.equal(c3.savingsVsNextBestVnd, 18000);
 });
 
 test('strict whole-integer parser & sign-after-rounding fmtVnd', () => {

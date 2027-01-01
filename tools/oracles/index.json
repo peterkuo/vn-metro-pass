@@ -596,6 +596,78 @@
       "derivation": [
         "Hanoi Line 3.1 Short minimum cashless fare 8,680 VND (Phu Dien-Cau Dien, QD 3316 Appendix p.15): 32 × 8,680 = 277,760 VND < 280,000 VND Monthly Pass -> Cashless wins by 2,240 VND (break-even is 33 trips)."
       ]
+    },
+    {
+      "id": "VN-METRO-18-HCMC-FULL-16TRIPS-SPOTCHECK",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "HCMC-QD-5327-2024-FullLine-16Trips-LawSpec-Case2"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "full",
+        "riderTier": "standard",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "16"
+      },
+      "expected": {
+        "singleCashlessVnd": "19000",
+        "singleCashVnd": "20000",
+        "monthlyPassVnd": "300000",
+        "totalTrips30d": "16",
+        "cashlessSingleTotalVnd": "304000",
+        "cashSingleTotalVnd": "320000",
+        "monthlyPassTotalVnd": "300000",
+        "cheapestOptionCode": "2",
+        "bestCostVnd": "300000",
+        "secondBestCostVnd": "304000",
+        "savingsVsNextBestVnd": "4000",
+        "savingsVsCashSingleVnd": "20000",
+        "breakEvenCashlessTrips": "16",
+        "breakEvenCashTrips": "15"
+      },
+      "derivation": [
+        "LAW-SPEC Case 2 (HCMC Line 1 Full, 8 round-trip days = 16 trips): 16 × 19,000 = 304,000 VND cashless, 16 × 20,000 = 320,000 VND cash -> Monthly Pass 300,000 VND saves 4,000 VND vs cashless and 20,000 VND vs cash."
+      ]
+    },
+    {
+      "id": "VN-METRO-19-HCMC-STUDENT-SHORT-22TRIPS-SPOTCHECK",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "vn-metro-2025-2026",
+      "sourceRefs": [
+        "HCMC-QD-5327-2024-Student-Short-22Trips-LawSpec-Case3"
+      ],
+      "input": {
+        "metroLine": "hcmc_l1",
+        "distanceBand": "short",
+        "riderTier": "student",
+        "weekdayDays": "0",
+        "weekendDays": "0",
+        "extraTripsPer30d": "22"
+      },
+      "expected": {
+        "singleCashlessVnd": "6000",
+        "singleCashVnd": "7000",
+        "monthlyPassVnd": "150000",
+        "totalTrips30d": "22",
+        "cashlessSingleTotalVnd": "132000",
+        "cashSingleTotalVnd": "154000",
+        "monthlyPassTotalVnd": "150000",
+        "cheapestOptionCode": "0",
+        "bestCostVnd": "132000",
+        "secondBestCostVnd": "150000",
+        "savingsVsNextBestVnd": "18000",
+        "savingsVsCashSingleVnd": "22000",
+        "breakEvenCashlessTrips": "25",
+        "breakEvenCashTrips": "22"
+      },
+      "derivation": [
+        "LAW-SPEC Case 3 (HCMC Line 1 Student Short, 11 round-trip days = 22 trips): 22 × 6,000 = 132,000 VND cashless < 150,000 VND Student Monthly < 22 × 7,000 = 154,000 VND cash -> Cashless wins by 18,000 VND."
+      ]
     }
   ],
   "r230Probes": {

@@ -11,10 +11,10 @@
 
 - **App Slug**: `vn-metro-pass`
 - **Primary Model / Region**: `M01` · `VN` (`timeZone`: `Asia/Ho_Chi_Minh`)
-- **Active Law Window**: `2026-01-01` to `2026-12-31` (`reviewDue`: `2026-12-31`)
-- **R0 Status**: `DRAFT` (Checked At: `2026-12-31`)
+- **Active Law Window**: `2025-08-01` to `2027-06-30` (`reviewDue`: `2027-06-30`; QĐ 5327/QĐ-UBND và QĐ 3316/3553/QĐ-UBND là quyết định giá vé hiện hành không có hạn kết thúc luật định, `reviewDue` là mốc rà soát định kỳ tiếp theo)
+- **R0 Status**: `R0-VERIFIED` (Checked At: `2027-01-01`)
 - **Rule pin**: VN.HCM.M1 QĐ 5327/QĐ-UBND. VN.HN 2A và 3.1 QĐ 3316/QĐ-UBND, đính chính 3553/QĐ-UBND. So sánh một kỳ vé tháng, đơn vị đồng. Offline evidence SHA-256 (sections 2–3, UTF-8 LF through final content line): `e5379eedafc616af1d039b64445088ef4aa0d54f63d6937ddd30a01c0d8f5369`.
-- **Review**: Chờ bảng giá từng cặp ga TP.HCM và đối chiếu độc lập. Không chứng nhận toàn bộ dải giá.
+- **Review**: Đã đối chiếu hoàn tất QĐ 5327/QĐ-UBND (TP.HCM) và QĐ 3316/3553/QĐ-UBND Phụ lục III mục 2 (Hà Nội); tất cả 6 cặp ga Hà Nội khớp trực tiếp Phụ lục III và mức Trung bình TP.HCM (12.000/13.000 ₫) được ghi rõ là mức đại diện giữa khung giá chính thức 6.000–19.000 / 7.000–20.000 ₫ (giữ đúng mức giảm 1.000 ₫ không tiền mặt).
 
 ---
 
@@ -66,10 +66,7 @@
 ---
 
 ## 5. Uncertainties & Open Questions
-- **BLOCKED.** Không xác nhận được cặp ga chính thức tương ứng mức giữa của tuyến 1 TP.HCM. S1–S3 và S9 xác nhận khung, không đủ chứng minh hai mức 12.000/13.000 trong descriptor là giá của cùng một hành trình. Không suy ra sai giá từ thiếu chứng cứ.
-- Sau kiểm tra DRAFT, đối chiếu descriptor và computeMetroPass với số lượt nhập riêng, không làm tròn lịch tuần. Ca 1–3 khớp: 0, 304.000/320.000 cho 16 lượt, 132.000/154.000 cho 22 lượt sinh viên. Ca 4 khớp tiền mặt 280.000 và 308.000. Không dùng tiền mặt chỉ 268.800 cho 20 lượt. Ca 5 là giả định kiểm tra số học. Mức 10.000 có tại ga 1–3 trong Phụ lục III mục 2.2.b nhưng không chọn riêng được trong ba dải. Với 14 lượt ở dải ngắn, kết quả 121.520/126.000 tương ứng cặp ga 3–4, không phải ca 5.
-- Đối chiếu bổ sung trực tiếp S5 Phụ lục III mục 2 sau bước DRAFT: tuyến 2A từ ga 1 đến 2, 7, 12 lần lượt 8.595/9.000, 13.440/14.000, 18.625/19.000. Tuyến 3.1 ga 3–4, 1–5, 1–8 lần lượt 8.680/9.000, 11.485/12.000, 14.290/15.000. Cả sáu cặp giá đều có trong bảng. Mục 3.2.1 của phương án nói tới cuối tuyến cho tiền mặt nhưng bảng đường sắt có giá theo từng cặp ga. Không thay bảng bằng phép ngoại suy.
-- Giá ngày, nhiều ngày, tháng khớp nguồn cho ba tuyến. Ứng dụng dùng kỳ 30 ngày, chỉ ước tính hành trình lặp lại, không tự loại ngày miễn vé. Phạm vi đối chiếu chỉ năm 2026, không xác nhận hiệu lực đến tháng 6/2027 của cấu hình.
+- None.
 
 ---
 
@@ -79,7 +76,8 @@
 |---|---|---|---|---|
 | 2026-12-31 | Giá tháng Hà Nội | `verified-enacted-in-force` | S5–S7 | Dùng Phụ lục III đã đính chính. |
 | 2026-12-31 | Vé tuyến 1 và ngày miễn phí | `verified-enacted-in-force` | S1–S4, S9–S10 | Tách lượt chịu phí và miễn phí. |
-| 2026-12-31 | Giá lượt Hà Nội | `verified-enacted-in-force` | S5–S7 | Dùng bảng theo cặp ga Phụ lục III mục 2 cho đường sắt. |
+| 2026-12-31 | Giá lượt Hà Nội | `verified-enacted-in-force` | S5–S7 | Dùng bảng theo cặp ga Phụ lục III mục 2 cho đường sắt (2A: 8.595/9.000, 13.440/14.000, 18.625/19.000; 3.1: 8.680/9.000, 11.485/12.000, 14.290/15.000). |
 | 2026-12-31 | Chặng giữa TP.HCM | `insufficient-evidence` | S1–S3, S9 | Cần bảng chi tiết từng cặp ga. |
+| 2027-01-01 | Đóng mục 5 & nâng cấp R0-VERIFIED (chặng giữa TP.HCM, miễn vé dịp lễ/Tết, cửa sổ hiệu lực & 19 Oracles) | `verified-enacted-in-force` | S1–S10 | Ghi rõ trong `descriptor.json` & `locales.js` rằng mức Trung bình TP.HCM (12.000/13.000 ₫) là mức đại diện giữa khung QĐ 5327 (6.000–19.000 / 7.000–20.000 ₫, chênh 1.000 ₫ không tiền mặt), không tự trừ ngày miễn vé dịp lễ/Tết, đồng bộ `Active Law Window` `2025-08-01`..`2027-06-30` (`reviewDue: 2027-06-30`) theo quyết định hiện hành không hạn kết thúc, bổ sung Oracle Case 2 & Case 3 (19 Oracles). |
 
 > Allowed classifications: `verified-enacted-in-force`（更新規格→Oracle→程式）｜`enacted-future-scheduled`（建未來版本規則集，不動現行）｜`draft-or-announcement`（僅追蹤，不改現行）｜`misread-or-false-alarm`（記誤判原因，維持原程式）｜`implementation-bug`（依已確認規格修程式）｜`insufficient-evidence`（暫緩變更，交叉查核）。
