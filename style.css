@@ -775,3 +775,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
   .seg-btn { min-height: 28px; padding: 3px 6px; }
   .card { box-shadow: none !important; border-color: #bbb; background: #fff; break-inside: avoid; padding: 7px 11px; gap: 5px; }
 }
+
+.share-result-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.share-result-bar button { min-height: 44px; padding: .45rem .9rem; }
